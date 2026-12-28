@@ -221,6 +221,10 @@ body {
   z-index: 20;
 }
 
+.bottom-nav[hidden] {
+  display: none;
+}
+
 .bottom-nav button {
   border: 0;
   background: transparent;
