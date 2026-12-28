@@ -1,0 +1,292 @@
+{
+  "protocols": [
+    {
+      "id": "rcp",
+      "tab": "protocols",
+      "severity": "critical",
+      "title": {
+        "ar": "الإنعاش القلبي الرئوي (RCP)",
+        "fr": "Réanimation Cardio-Pulmonaire (RCP)",
+        "en": "Cardiopulmonary Resuscitation (CPR)"
+      },
+      "summary": {
+        "ar": "توقف القلب والتنفس — ابدأ فوراً بالضغط الصدري.",
+        "fr": "Arrêt cardio-respiratoire — débuter immédiatement les compressions.",
+        "en": "Cardiac arrest — start chest compressions immediately."
+      },
+      "steps": {
+        "ar": [
+          "تأكد من سلامة المكان واستجابة المريض.",
+          "اطلب المساعدة وفعّل جهاز إزالة الرجفان (DAE).",
+          "30 ضغطة صدرية متبوعة بـ 2 نفَس إنقاذي (عمق 5-6 سم، 100-120/دقيقة)."
+        ],
+        "fr": [
+          "Sécuriser la zone et vérifier la conscience/respiration.",
+          "Appeler les secours et demander un DSA/DAE.",
+          "30 compressions thoraciques puis 2 insufflations (5-6 cm, 100-120/min)."
+        ],
+        "en": [
+          "Ensure scene safety and check responsiveness/breathing.",
+          "Call emergency help and retrieve an AED.",
+          "30 chest compressions followed by 2 rescue breaths (5-6 cm, 100-120/min)."
+        ]
+      }
+    },
+    {
+      "id": "hypoglycemia",
+      "tab": "protocols",
+      "severity": "urgent",
+      "title": {
+        "ar": "نقص السكر الحاد في الدم",
+        "fr": "Hypoglycémie sévère",
+        "en": "Severe Hypoglycemia"
+      },
+      "summary": {
+        "ar": "غلوكوز < 0.70 غ/ل أو أعراض عصبية واضحة.",
+        "fr": "Glycémie < 0.70 g/L ou signes neuroglucopéniques.",
+        "en": "Glucose < 3.9 mmol/L (0.70 g/L) or neuroglycopenic signs."
+      },
+      "steps": {
+        "ar": [
+          "قِس نسبة السكر في الدم وتأكد من مجرى الهواء.",
+          "إذا كان واعياً: أعطِ 15-20 غ سكر سريع المفعول فموياً.",
+          "إذا كان فاقداً للوعي: لا تعطه شيئاً عن طريق الفم؛ وفّر وصولاً وريدياً وفق البروتوكول الطبي وأعد القياس بعد 15 دقيقة."
+        ],
+        "fr": [
+          "Vérifier la glycémie capillaire et la liberté des voies aériennes.",
+          "Si conscient : 15-20 g de sucre rapide per os.",
+          "Si inconscient : rien per os ; voie veineuse selon protocole médical et contrôle à 15 min."
+        ],
+        "en": [
+          "Check capillary glucose and protect the airway.",
+          "If conscious: 15-20 g fast-acting oral carbohydrate.",
+          "If unconscious: nothing by mouth; IV access per medical protocol and recheck in 15 min."
+        ]
+      }
+    },
+    {
+      "id": "anaphylaxis",
+      "tab": "protocols",
+      "severity": "critical",
+      "title": {
+        "ar": "الصدمة التأقية (الحساسية المفرطة)",
+        "fr": "Choc anaphylactique",
+        "en": "Anaphylaxis"
+      },
+      "summary": {
+        "ar": "ضيق تنفس مفاجئ أو هبوط ضغط مع طفح جلدي.",
+        "fr": "Détresse respiratoire ou hypotension aiguë avec signes cutanés.",
+        "en": "Acute respiratory distress or hypotension with mucocutaneous signs."
+      },
+      "steps": {
+        "ar": [
+          "أوقف المادة المسببة فوراً واستدعِ فريق الطوارئ.",
+          "ضع المريض في وضعية مناسبة (استلقاء مع رفع الرجلين إن لم يكن هناك ضيق تنفس شديد).",
+          "حضّر الأدرينالين العضلي وراقب التشبع بالأكسجين والنبض والضغط."
+        ],
+        "fr": [
+          "Arrêter l'allergène suspecté et alerter l'équipe médicale.",
+          "Position allongée avec jambes surélevées (sauf dyspnée majeure).",
+          "Préparer l'adrénaline IM et surveiller SpO2, FC, PA."
+        ],
+        "en": [
+          "Stop suspected trigger and call emergency support.",
+          "Place supine with legs elevated (unless severe dyspnea).",
+          "Prepare IM adrenaline and monitor SpO2, HR, and BP."
+        ]
+      }
+    },
+    {
+      "id": "acute-dyspnea",
+      "tab": "protocols",
+      "severity": "critical",
+      "title": {
+        "ar": "ضيق التنفس الحاد ونقص الأكسجين",
+        "fr": "Détresse respiratoire aiguë",
+        "en": "Acute Respiratory Distress"
+      },
+      "summary": {
+        "ar": "تسرع التنفس أو هبوط SpO2 — تقييم فوري ودعم أكسجيني.",
+        "fr": "Polypnée ou baisse de SpO2 — oxygénation et surveillance.",
+        "en": "Tachypnea or low SpO2 — immediate oxygenation and check."
+      },
+      "steps": {
+        "ar": [
+          "اجلس المريض في وضعية نصف جالسة (Fowler) إن لم يكن هناك موانع.",
+          "قِس SpO2 والنبض والضغط وابدأ الأكسجين حسب البروتوكول.",
+          "حضّر الشفط والطبيب فوراً إذا ظهرت زرقة أو إنهاك تنفسي."
+        ],
+        "fr": [
+          "Installer en position demi-assise si tolérée.",
+          "Contrôler SpO2, FR, FC, PA et débuter l'O2 selon prescription.",
+          "Préparer l'aspiration et appeler le médecin si cyanose ou épuisement."
+        ],
+        "en": [
+          "Position semi-Fowler if tolerated.",
+          "Check SpO2, RR, HR, BP and start O2 per protocol.",
+          "Prepare suction and escalate urgently for cyanosis or fatigue."
+        ]
+      }
+    },
+    {
+      "id": "septic-shock",
+      "tab": "protocols",
+      "severity": "critical",
+      "title": {
+        "ar": "الاشتباه في الإنتان / الصدمة الإنتانية",
+        "fr": "Suspicion de sepsis / choc septique",
+        "en": "Suspected Sepsis / Septic Shock"
+      },
+      "summary": {
+        "ar": "حرارة أو برودة شديدة مع هبوط ضغط أو تسرع نبض.",
+        "fr": "Fièvre/hypothermie avec hypotension ou tachycardie marquée.",
+        "en": "Fever/hypothermia with hypotension or marked tachycardia."
+      },
+      "steps": {
+        "ar": [
+          "قِس الثوابت كاملة (حرارة، ضغط، نبض، تنفس، SpO2) والوعي.",
+          "أمّن خطين وريدين إن أمكن وحضّر عينات الدم واللاكتات حسب الأمر الطبي.",
+          "ابدأ السوائل الوريدية والمضادات الحيوية بأسرع وقت ممكن."
+        ],
+        "fr": [
+          "Relever constantes complètes (T°, PA, FC, FR, SpO2) et Glasgow.",
+          "Poser voie(s) veineuse(s) et préparer hémocultures/bilan.",
+          "Débuter remplissage et ATB selon protocole médical urgent."
+        ],
+        "en": [
+          "Obtain full vitals (T, BP, HR, RR, SpO2) and mental status.",
+          "Establish IV access and prepare cultures/labs per orders.",
+          "Initiate fluids and antimicrobials without delay."
+        ]
+      }
+    },
+    {
+      "id": "hypertensive-crisis",
+      "tab": "protocols",
+      "severity": "urgent",
+      "title": {
+        "ar": "ارتفاع الضغط الشرياني الحاد",
+        "fr": "Poussée / crise hypertensive",
+        "en": "Hypertensive Urgency / Crisis"
+      },
+      "summary": {
+        "ar": "ضغط مرتفع جداً مع أو بدون ألم صدري أو عجز عصبي.",
+        "fr": "PA très élevée avec ou sans douleur thoracique ou signe neuro.",
+        "en": "Markedly elevated BP with or without chest pain or neuro signs."
+      },
+      "steps": {
+        "ar": [
+          "أعد قياس الضغط في الذراعين بعد راحة قصيرة وتأكد من حجم الكفة.",
+          "ابحث عن علامات الخطر: ألم صدري، ضيق تنفس، صداع شديد، اضطراب رؤية.",
+          "أبلغ الطبيب فوراً وراقب الضغط والنبض بانتظام."
+        ],
+        "fr": [
+          "Recontrôler la PA avec brassard adapté et rechercher signes de gravité.",
+          "Vérifier douleur thoracique, dyspnée, céphalée intense, déficit neuro.",
+          "Alerter le médecin et surveiller PA/FC rapprochées."
+        ],
+        "en": [
+          "Recheck BP with proper cuff and screen for end-organ signs.",
+          "Assess chest pain, dyspnea, severe headache, focal deficits.",
+          "Notify physician promptly and monitor BP/HR closely."
+        ]
+      }
+    },
+    {
+      "id": "home-wound",
+      "tab": "homecare",
+      "severity": "normal",
+      "title": {
+        "ar": "العناية بالجروح والضمادات بالمنزل",
+        "fr": "Pansements & suivi de plaie à domicile",
+        "en": "Home Wound Care & Dressings"
+      },
+      "summary": {
+        "ar": "تعقيم صارم، تقييم الالتئام، ومراقبة علامات العدوى.",
+        "fr": "Asepsie stricte, évaluation de la cicatrisation et signes infectieux.",
+        "en": "Strict asepsis, healing check, and infection monitoring."
+      },
+      "steps": {
+        "ar": [
+          "غسل اليدين وتهيئة مجال عمل نظيف ومعقم.",
+          "إزالة الضماد القديم وفحص اللون، الرائحة، الحرارة، والإفرازات.",
+          "تطبيق الضماد المناسب وشرح موعد التغيير التالي للأسرة."
+        ],
+        "fr": [
+          "Hygiène des mains et préparation d'un champ propre/stérile.",
+          "Observer rougeur, chaleur, douleur, odeur et exsudat.",
+          "Poser le pansement adapté et planifier la prochaine visite."
+        ],
+        "en": [
+          "Hand hygiene and clean/sterile setup.",
+          "Assess redness, warmth, pain, odor, and drainage.",
+          "Apply dressing and schedule the next home visit."
+        ]
+      }
+    },
+    {
+      "id": "home-injections",
+      "tab": "homecare",
+      "severity": "urgent",
+      "title": {
+        "ar": "الحقن والسيرومات المنزلية الآمنة",
+        "fr": "Injections & perfusions à domicile",
+        "en": "Safe Home Injections & IVs"
+      },
+      "summary": {
+        "ar": "التحقق من الهوية والجرعة ومكان الحقن والتخلص الآمن من الإبر.",
+        "fr": "Vérifier identité, dose, site et élimination DASRI.",
+        "en": "Verify ID, dose, site rotation, and sharps disposal."
+      },
+      "steps": {
+        "ar": [
+          "تطبيق قواعد الأمان الدوائي (المريض، الدواء، الجرعة، الطريق، الوقت).",
+          "تغيير مواقع الحقن ومراقبة القسطرة أو مكان السيروم.",
+          "رمي الإبر والمحاقن فوراً في حاوية DASRI الخاصة."
+        ],
+        "fr": [
+          "Appliquer les règles d'administration sécurisée.",
+          "Alterner les sites et surveiller le point de ponction.",
+          "Éliminer immédiatement les aiguilles en collecteur DASRI."
+        ],
+        "en": [
+          "Apply safe medication administration checks.",
+          "Rotate sites and monitor catheter/infusion site.",
+          "Dispose of sharps immediately in a rigid container."
+        ]
+      }
+    },
+    {
+      "id": "home-family",
+      "tab": "homecare",
+      "severity": "normal",
+      "title": {
+        "ar": "توجيه الأسرة وعلامات الإنذار",
+        "fr": "Éducation familiale & signes d'alerte",
+        "en": "Family Guidance & Red Flags"
+      },
+      "summary": {
+        "ar": "تدريب المرافقين على المتابعة اليومية ومتى يطلبون الإسعاف.",
+        "fr": "Former les proches au suivi quotidien et aux motifs d'appel.",
+        "en": "Train caregivers on daily checks and when to call emergency."
+      },
+      "steps": {
+        "ar": [
+          "شرح طريقة تتبع الحرارة، الضغط، أو السكر إن لزم.",
+          "تحديد علامات الخطر التي تستوجب الاتصال الفوري بالطبيب أو الإسعاف.",
+          "ترك ملخص مكتوب واضح للزيارة والتوصيات."
+        ],
+        "fr": [
+          "Expliquer le suivi simple (température, TA, glycémie).",
+          "Lister les signes d'alerte justifiant un appel urgent.",
+          "Laisser une trace écrite des consignes de la visite."
+        ],
+        "en": [
+          "Explain simple tracking (temp, BP, glucose as needed).",
+          "List red flags requiring urgent medical/EMS contact.",
+          "Leave a clear written summary of visit instructions."
+        ]
+      }
+    }
+  ]
+}
