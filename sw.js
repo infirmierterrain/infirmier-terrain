@@ -1,4 +1,4 @@
-const CACHE_NAME = "terrain-pwa-v100";
+const CACHE_NAME = "terrain-pwa-v101";
 const ASSETS = [
   "./",
   "./index.html",
@@ -30,6 +30,25 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  const data = event.data;
+  if (!data || data.type !== "SHOW_TIMER_ALERT") return;
+
+  const title = String(data.title || "Infirmier Terrain");
+  const body = String(data.body || "");
+  const tag = String(data.tag || "infusion-timer");
+
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: body,
+      tag: tag,
+      silent: false,
+      icon: "./icons/icon-192.png",
+      badge: "./icons/icon-192.png"
+    }).catch(() => {})
+  );
 });
 
 self.addEventListener("fetch", (event) => {
