@@ -1,0 +1,95 @@
+{
+  "fr": {
+    "app_name": "Assistant Infirmier Terrain",
+    "tab_protocols": "Protocoles",
+    "tab_garde": "Garde & Relève",
+    "tab_homecare": "Soins à domicile",
+    "search": "Rechercher un protocole...",
+    "calc_title": "Débit de perfusion",
+    "volume": "Volume (ml)",
+    "duration": "Durée (min)",
+    "macro": "20. Macro (gouttes/min)",
+    "micro": "60. Micro (ml/h)",
+    "urgencies": "Urgences",
+    "rcp_title": "RCP",
+    "rcp_desc": "Arrêt cardio-respiratoire : compressions immédiates",
+    "hypo_title": "Hypoglycémie",
+    "hypo_desc": "< 0,70 g/L sévère si trouble de conscience",
+    "protocols_title": "Protocoles",
+    "items": {
+      "protocols": [
+        "Perfusions & Surveillance IV",
+        "Prise des constantes vitales",
+        "Gestion de la douleur aiguë"
+      ],
+      "garde": [],
+      "homecare": [
+        "Pansement simple & complexe",
+        "Injection SC / IM à domicile",
+        "Éducation thérapeutique famille"
+      ]
+    }
+  },
+  "ar": {
+    "app_name": "مساعد الممرض الميداني",
+    "tab_protocols": "البروتوكولات",
+    "tab_garde": "الحراسة والتسليم",
+    "tab_homecare": "العلاجات المنزلية",
+    "search": "ابحث عن بروتوكول ....",
+    "calc_title": "حساب صبيب السيروم",
+    "volume": "الحجم (ml)",
+    "duration": "المدة (min)",
+    "macro": "Macro 20 (قطرة / دقيقة)",
+    "micro": "Micro 60 (ml/h)",
+    "urgencies": "المستعجلات",
+    "rcp_title": "الإنعاش القلبي الرئوي",
+    "rcp_desc": "توقف القلب والتنفس: ابدأ الضغطات فوراً",
+    "hypo_title": "نقص السكر في الدم",
+    "hypo_desc": "أقل من 0,70 g/L · خطير عند اضطراب الوعي",
+    "protocols_title": "البروتوكولات",
+    "items": {
+      "protocols": [
+        "مراقبة السيروم والقسطرة الوريدية",
+        "قياس الثوابت الحيوية",
+        "تدبير الألم الحاد"
+      ],
+      "garde": [],
+      "homecare": [
+        "تغيير الضمادات المنزلية",
+        "الحقن العضلي وتحت الجلد",
+        "توجيه الأسرة والعناية المستمرة"
+      ]
+    }
+  },
+  "en": {
+    "app_name": "Field Nurse Assistant",
+    "tab_protocols": "Protocols",
+    "tab_garde": "Handover",
+    "tab_homecare": "Home Care",
+    "search": "Search a protocol...",
+    "calc_title": "Infusion Rate",
+    "volume": "Volume (ml)",
+    "duration": "Duration (min)",
+    "macro": "20. Macro (drops/min)",
+    "micro": "60. Micro (ml/h)",
+    "urgencies": "Emergencies",
+    "rcp_title": "CPR",
+    "rcp_desc": "Cardiorespiratory arrest: immediate compressions",
+    "hypo_title": "Hypoglycemia",
+    "hypo_desc": "< 0.70 g/L severe if altered consciousness",
+    "protocols_title": "Protocols",
+    "items": {
+      "protocols": [
+        "IV infusions & monitoring",
+        "Vital signs assessment",
+        "Acute pain management"
+      ],
+      "garde": [],
+      "homecare": [
+        "Simple & complex dressings",
+        "SC / IM home injections",
+        "Family care guidance"
+      ]
+    }
+  }
+}
