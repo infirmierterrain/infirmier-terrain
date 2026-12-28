@@ -433,6 +433,13 @@ function ensureThemeFixStyle() {
     body.pre-install #zone-search {
       display: none !important;
     }
+    body.pre-install,
+    body.pre-install #app-view,
+    body.pre-install #gate-install-card {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
     .search-wrap {
       position: relative;
       display: flex;
@@ -1103,8 +1110,8 @@ function startTimerTicking() {
 }
 
 function renderApp() {
-  if (!view) return;
   const s = UI[currentLang] || UI.fr;
+  const host = view || document.body;
 
   const navEl = /** @type {HTMLElement | null} */ (document.querySelector(".bottom-nav"));
   const standalone = isStandaloneMode();
@@ -1113,15 +1120,22 @@ function renderApp() {
   syncInstallButton();
 
   if (!standalone) {
-    view.innerHTML = `
-      <section class="card" style="text-align:center;padding:24px 16px;">
-        <h2>${s.app_name}</h2>
+    host.innerHTML = `
+      <section class="card" id="gate-install-card" style="text-align:center;padding:24px 16px;margin:16px;">
+        <h2 style="margin:0 0 8px;">${s.app_name}</h2>
         <p style="margin:0 0 14px;opacity:0.85;">${s.install_ios_hint}</p>
         <button type="button" id="gate-install-btn" class="surv-btn surv-btn-primary">${s.install_btn}</button>
       </section>
     `;
-    document.getElementById("gate-install-btn")?.addEventListener("click", () => {
-      installBtn?.click();
+    document.getElementById("gate-install-btn")?.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (_) {}
+        deferredInstallPrompt = null;
+        syncInstallButton();
+        return;
+      }
+      alert(s.install_ios_hint);
     });
     return;
   }
@@ -1132,7 +1146,7 @@ function renderApp() {
   });
 
   if (currentTab === "garde") {
-    view.innerHTML = renderSurveillanceSection();
+    host.innerHTML = renderSurveillanceSection();
     bindSearchInputEvents(() => {
       const listContainer = document.getElementById("zone-garde-list");
       const filteredCount = getFilteredPatients().length;
@@ -1154,13 +1168,13 @@ function renderApp() {
   }
 
   if (currentTab === "calc") {
-    view.innerHTML = renderCalcTabSection();
+    host.innerHTML = renderCalcTabSection();
     bindCalcEvents();
     return;
   }
 
   const sectionTitle = currentTab === "homecare" ? s.section_homecare : s.section_protocols;
-  view.innerHTML = `
+  host.innerHTML = `
     ${renderSearchCardHtml()}
     <section class="card" id="zone-${currentTab}">
       <h2>${sectionTitle}</h2>
@@ -1191,7 +1205,8 @@ function bindSearchInputEvents(onUpdate) {
 }
 
 function bindPatientListEvents() {
-  view?.querySelectorAll("[data-select-patient]").forEach((btn) => {
+  const host = view || document.body;
+  host.querySelectorAll("[data-select-patient]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = /** @type {HTMLElement} */ (btn).dataset.selectPatient;
       const found = patients.find((p) => p.id === id);
@@ -1203,7 +1218,7 @@ function bindPatientListEvents() {
     });
   });
 
-  view?.querySelectorAll("[data-delete-patient]").forEach((btn) => {
+  host.querySelectorAll("[data-delete-patient]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = /** @type {HTMLElement} */ (btn).dataset.deletePatient;
       patients = patients.filter((p) => p.id !== id);
@@ -1218,7 +1233,8 @@ function bindPatientListEvents() {
 }
 
 function bindSurveillanceEvents() {
-  view?.querySelectorAll("[data-surv]").forEach((inputEl) => {
+  const host = view || document.body;
+  host.querySelectorAll("[data-surv]").forEach((inputEl) => {
     inputEl.addEventListener("input", () => {
       const el = /** @type {HTMLInputElement | HTMLTextAreaElement} */ (inputEl);
       const key = /** @type {keyof PatientRecord} */ (el.dataset.surv);
@@ -1457,9 +1473,9 @@ async function init() {
 }
 
 window.addEventListener("error", (event) => {
-  if (!view) return;
+  const host = view || document.body;
   const s = UI[currentLang] || UI.fr;
-  view.innerHTML = `
+  host.innerHTML = `
     <section class="card alert-rcp">
       <h2>${s.err_title}</h2>
       <p style="margin:0 0 10px;">${event.message || "Error"}</p>
