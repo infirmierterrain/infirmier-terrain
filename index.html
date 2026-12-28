@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistant Infirmier Terrain</title>
+  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 data-i18n="app_name">Assistant Infirmier Terrain</h1>
+    <div class="lang-controls">
+      <button type="button" data-lang="ar">AR</button>
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" id="install-app-btn" hidden>Install</button>
+      <button type="button" id="theme-toggle" data-theme-btn>Dark</button>
+    </div>
+  </header>
+
+  <nav class="bottom-nav" aria-label="Navigation">
+    <button type="button" data-tab="protocols" class="active" data-i18n="tab_protocols">Protocoles</button>
+    <button type="button" data-tab="garde" data-i18n="tab_garde">Garde &amp; Relève</button>
+    <button type="button" data-tab="homecare" data-i18n="tab_homecare">Soins à domicile</button>
+  </nav>
+
+  <main id="app-view"></main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
