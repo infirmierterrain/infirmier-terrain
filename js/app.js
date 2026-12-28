@@ -1,10 +1,11 @@
 const THEME_KEY = "ait_theme";
 const LANG_KEY = "ait_lang";
 const PATIENTS_KEY = "ait_surveillance_patients_v1";
+const TIMER_STATE_KEY = "ait_infusion_timer_v1";
 
 /**
  * @typedef {"ar" | "fr" | "en"} LangCode
- * @typedef {"protocols" | "garde" | "homecare"} TabKey
+ * @typedef {"protocols" | "garde" | "homecare" | "calc"} TabKey
  * @typedef {{
  *   id: string,
  *   updatedAt: string,
@@ -36,12 +37,35 @@ const PATIENTS_KEY = "ait_surveillance_patients_v1";
  *   tab_protocols: string,
  *   tab_garde: string,
  *   tab_homecare: string,
+ *   tab_calc: string,
  *   search: string,
  *   calc_title: string,
  *   volume: string,
  *   duration: string,
  *   macro: string,
  *   micro: string,
+ *   ml_per_hour: string,
+ *   send_dur_timer: string,
+ *   dose_title: string,
+ *   weight_kg: string,
+ *   dose_mgkg: string,
+ *   conc_mgml: string,
+ *   dose_direct: string,
+ *   vol_to_draw: string,
+ *   send_vol_debit: string,
+ *   timer_title: string,
+ *   timer_warn: string,
+ *   timer_ready: string,
+ *   timer_running: string,
+ *   timer_paused: string,
+ *   timer_warned: string,
+ *   timer_done: string,
+ *   timer_warn_body: string,
+ *   timer_done_body: string,
+ *   start: string,
+ *   pause: string,
+ *   resume: string,
+ *   reset: string,
  *   section_protocols: string,
  *   section_garde: string,
  *   section_homecare: string,
@@ -80,18 +104,41 @@ const PATIENTS_KEY = "ait_surveillance_patients_v1";
  */
 
 /** @type {Record<LangCode, UiStrings>} */
-const UI = {
+const UI = (window.AIT_I18N && window.AIT_I18N.FALLBACK_DICT) || {
   fr: {
     app_name: "Assistant Infirmier Terrain",
     tab_protocols: "Protocoles",
     tab_garde: "Garde & Relève",
     tab_homecare: "Soins à domicile",
+    tab_calc: "Calculs",
     search: "Rechercher dans l'onglet actif...",
     calc_title: "Débit de perfusion",
     volume: "Volume (ml)",
     duration: "Durée (min)",
     macro: "20. Macro (gouttes/min)",
     micro: "60. Micro (ml/h)",
+    ml_per_hour: "Débit horaire (mL/h)",
+    send_dur_timer: "Importer durée",
+    dose_title: "Calcul de dose",
+    weight_kg: "Poids (kg)",
+    dose_mgkg: "Dose (mg/kg)",
+    conc_mgml: "Concentration (mg/mL)",
+    dose_direct: "Dose directe (mg)",
+    vol_to_draw: "Volume à prélever (mL)",
+    send_vol_debit: "Envoyer au débit",
+    timer_title: "Minuteur de perfusion",
+    timer_warn: "Alerte avant fin (min)",
+    timer_ready: "Prêt",
+    timer_running: "En cours",
+    timer_paused: "En pause",
+    timer_warned: "Fin proche",
+    timer_done: "Terminé",
+    timer_warn_body: "Il reste peu de temps avant la fin de la perfusion.",
+    timer_done_body: "La durée de perfusion est terminée.",
+    start: "Démarrer",
+    pause: "Pause",
+    resume: "Reprendre",
+    reset: "Réinitialiser",
     section_protocols: "Protocoles thérapeutiques & urgences",
     section_garde: "Contenu de la feuille de surveillance du patient",
     section_homecare: "Soins à domicile",
@@ -132,12 +179,35 @@ const UI = {
     tab_protocols: "البروتوكولات",
     tab_garde: "الحراسة والتسليم",
     tab_homecare: "العلاجات المنزلية",
+    tab_calc: "الحسابات",
     search: "ابحث داخل القسم الحالي...",
     calc_title: "حساب صبيب السيروم",
     volume: "الحجم (ml)",
     duration: "المدة (min)",
     macro: "Macro 20 (قطرة / دقيقة)",
     micro: "Micro 60 (ml/h)",
+    ml_per_hour: "الصبيب الساعي (mL/h)",
+    send_dur_timer: "جلب المدة",
+    dose_title: "حساب الجرعات",
+    weight_kg: "الوزن (kg)",
+    dose_mgkg: "الجرعة (mg/kg)",
+    conc_mgml: "التركيز (mg/mL)",
+    dose_direct: "جرعة مباشرة (mg)",
+    vol_to_draw: "حجم السحب (mL)",
+    send_vol_debit: "إرسال للديبي",
+    timer_title: "مؤقت السيروم",
+    timer_warn: "تنبيه قبل النهاية (د)",
+    timer_ready: "جاهز",
+    timer_running: "قيد التشغيل",
+    timer_paused: "متوقف مؤقتاً",
+    timer_warned: "قرب الانتهاء",
+    timer_done: "انتهى الوقت",
+    timer_warn_body: "بقي القليل قبل نهاية السيروم.",
+    timer_done_body: "انتهت مدة السيروم.",
+    start: "بدء",
+    pause: "إيقاف مؤقت",
+    resume: "استئناف",
+    reset: "إعادة الضبط",
     section_protocols: "البروتوكولات العلاجية والمستعجلات",
     section_garde: "محتوى ورقة مراقبة المريض",
     section_homecare: "العلاجات المنزلية",
@@ -147,7 +217,7 @@ const UI = {
     surv_list_title: "المرضى المسجلون",
     surv_no_patients: "لا يوجد مرضى مسجلون حالياً.",
     surv_new: "+ مريض جديد",
-    surv_save: "Enregistrer / حفظ",
+    surv_save: "حفظ",
     surv_saved_msg: "تم الحفظ",
     surv_delete: "مسح",
     surv_copy: "نسخ الورقة",
@@ -178,12 +248,35 @@ const UI = {
     tab_protocols: "Protocols",
     tab_garde: "Handover",
     tab_homecare: "Home Care",
+    tab_calc: "Calculations",
     search: "Search in current section...",
     calc_title: "Infusion Rate",
     volume: "Volume (ml)",
     duration: "Duration (min)",
     macro: "20. Macro (drops/min)",
     micro: "60. Micro (ml/h)",
+    ml_per_hour: "Hourly rate (mL/h)",
+    send_dur_timer: "Import duration",
+    dose_title: "Dose Calculation",
+    weight_kg: "Weight (kg)",
+    dose_mgkg: "Dose (mg/kg)",
+    conc_mgml: "Concentration (mg/mL)",
+    dose_direct: "Direct dose (mg)",
+    vol_to_draw: "Volume to draw (mL)",
+    send_vol_debit: "Send to rate",
+    timer_title: "Infusion Timer",
+    timer_warn: "Alert before end (min)",
+    timer_ready: "Ready",
+    timer_running: "Running",
+    timer_paused: "Paused",
+    timer_warned: "Almost done",
+    timer_done: "Completed",
+    timer_warn_body: "Very little time remaining before the infusion finishes.",
+    timer_done_body: "The infusion duration is complete.",
+    start: "Start",
+    pause: "Pause",
+    resume: "Resume",
+    reset: "Reset",
     section_protocols: "Clinical Protocols & Emergencies",
     section_garde: "Patient Surveillance Sheet",
     section_homecare: "Home Care",
@@ -238,6 +331,22 @@ let currentTab = "protocols";
 let searchQuery = "";
 let volValue = "500";
 let durValue = "240";
+
+let doseWeightVal = "";
+let doseMgKgVal = "";
+let doseConcVal = "";
+let doseDirectVal = "";
+
+/** @type {number | null} */
+let timerEndAt = null;
+let timerRemainingSec = 0;
+let timerWarnMinVal = "5";
+let timerWarned = false;
+let timerDoneAlerted = false;
+let timerStatusKey = "timer_ready";
+/** @type {number | null} */
+let timerIntervalId = null;
+
 /** @type {ClinicalItem[]} */
 let allItems = [];
 /** @type {string | null} */
@@ -282,9 +391,7 @@ function loadPatients() {
 function savePatients(list) {
   try {
     localStorage.setItem(PATIENTS_KEY, JSON.stringify(list));
-  } catch (_) {
-    // Ignore storage quota errors
-  }
+  } catch (_) {}
 }
 
 /** @type {PatientRecord[]} */
@@ -562,8 +669,119 @@ function computeDebits(volStr, durStr) {
   const dur = Math.max(1, Number(durStr) || 1);
   return {
     macro: Math.round((vol * 20) / dur),
-    micro: Math.round((vol * 60) / dur)
+    micro: Math.round((vol * 60) / dur),
+    mlPerHour: Math.round((vol * 60) / dur)
   };
+}
+
+function computeDoseResult() {
+  const w = Math.max(0, Number(doseWeightVal) || 0);
+  const mgkg = Math.max(0, Number(doseMgKgVal) || 0);
+  const direct = Math.max(0, Number(doseDirectVal) || 0);
+  const conc = Math.max(0, Number(doseConcVal) || 0);
+
+  const totalMg = direct > 0 ? direct : (w > 0 && mgkg > 0 ? w * mgkg : 0);
+  const volMl = totalMg > 0 && conc > 0 ? totalMg / conc : 0;
+  return { totalMg, volMl };
+}
+/** @param {number} totalSec */
+function formatDurationHMS(totalSec) {
+  const secTotal = Math.max(0, Math.floor(totalSec));
+  const h = String(Math.floor(secTotal / 3600)).padStart(2, "0");
+  const m = String(Math.floor((secTotal % 3600) / 60)).padStart(2, "0");
+  const s = String(secTotal % 60).padStart(2, "0");
+  return `${h}:${m}:${s}`;
+}
+
+function persistTimerState() {
+  try {
+    localStorage.setItem(TIMER_STATE_KEY, JSON.stringify({
+      timerEndAt,
+      timerRemainingSec,
+      timerWarnMinVal,
+      timerWarned,
+      timerDoneAlerted,
+      timerStatusKey,
+      durValue
+    }));
+  } catch (_) {}
+}
+
+function loadTimerState() {
+  try {
+    const raw = localStorage.getItem(TIMER_STATE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return;
+    timerEndAt = typeof data.timerEndAt === "number" ? data.timerEndAt : null;
+    timerRemainingSec = Math.max(0, Number(data.timerRemainingSec) || 0);
+    timerWarnMinVal = typeof data.timerWarnMinVal === "string" ? data.timerWarnMinVal : "5";
+    timerWarned = Boolean(data.timerWarned);
+    timerDoneAlerted = Boolean(data.timerDoneAlerted);
+    timerStatusKey = typeof data.timerStatusKey === "string" ? data.timerStatusKey : "timer_ready";
+    if (typeof data.durValue === "string" && data.durValue.trim()) {
+      durValue = data.durValue;
+    }
+    if (timerEndAt && timerStatusKey === "timer_running") {
+      timerRemainingSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+    }
+  } catch (_) {}
+}
+
+function playBeepSound() {
+  try {
+    const AudioCtx = window.AudioContext || /** @type {any} */ (window).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    gain.gain.value = 0.15;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    setTimeout(() => {
+      try { osc.stop(); ctx.close(); } catch (_) {}
+    }, 450);
+  } catch (_) {}
+}
+
+async function requestNotificationPermissionIfNeeded() {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "default") {
+    try { await Notification.requestPermission(); } catch (_) {}
+  }
+}
+
+/** @param {string} title @param {string} body @param {string} tag */
+async function triggerTimerAlert(title, body, tag) {
+  playBeepSound();
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+  try {
+    if ("serviceWorker" in navigator) {
+      const reg = await navigator.serviceWorker.ready;
+      if (reg && reg.active) {
+        reg.active.postMessage({ type: "SHOW_TIMER_ALERT", title, body, tag });
+        return;
+      }
+      if (reg && typeof reg.showNotification === "function") {
+        await reg.showNotification(title, {
+          body,
+          tag,
+          silent: false,
+          icon: "./icons/icon-192.png",
+          badge: "./icons/icon-192.png"
+        });
+        return;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    new Notification(title, { body, tag, silent: false });
+  } catch (_) {}
 }
 
 /** @param {string} val */
@@ -610,30 +828,6 @@ async function loadData() {
 /** @param {TabKey} tab */
 function itemsForTab(tab) {
   return allItems.filter((item) => (item.tab || "protocols") === tab);
-}
-
-function renderCalculatorSection() {
-  const s = UI[currentLang] || UI.fr;
-  const { macro, micro } = computeDebits(volValue, durValue);
-  return `
-    <section class="card" id="zone-calc" style="position:sticky;top:8px;z-index:10;">
-      <h2>${s.calc_title}</h2>
-      <div class="grid-2">
-        <div class="field">
-          <label for="vol-input">${s.volume}</label>
-          <input id="vol-input" type="number" min="1" value="${escapeAttr(volValue)}" />
-        </div>
-        <div class="field">
-          <label for="dur-input">${s.duration}</label>
-          <input id="dur-input" type="number" min="1" value="${escapeAttr(durValue)}" />
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top: 10px;">
-        <div class="kpi"><small>${s.macro}</small><strong id="macro-value">${macro}</strong></div>
-        <div class="kpi"><small>${s.micro}</small><strong id="micro-value">${micro}</strong></div>
-      </div>
-    </section>
-  `;
 }
 
 /** @param {PatientRecord} p */
@@ -729,104 +923,359 @@ function renderSurveillanceSection() {
     </section>
   `;
 }
-/** @param {TabKey} tab */
-function buildItemsHtml(tab) {
+
+function renderCalcTabSection() {
+  const s = UI[currentLang] || UI.fr;
+  const { macro, micro, mlPerHour } = computeDebits(volValue, durValue);
+  const { totalMg, volMl } = computeDoseResult();
+  const statusText = /** @type {string} */ (s[/** @type {keyof UiStrings} */ (timerStatusKey)] || s.timer_ready);
+  const toggleLabel = timerIntervalId ? s.pause : (timerRemainingSec > 0 ? s.resume : s.start);
+
+  return `
+    <section class="card" id="zone-calc-debit">
+      <h2>${s.calc_title}</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="vol-input">${s.volume}</label>
+          <input id="vol-input" type="number" min="1" value="${escapeAttr(volValue)}" />
+        </div>
+        <div class="field">
+          <label for="dur-input">${s.duration}</label>
+          <input id="dur-input" type="number" min="1" value="${escapeAttr(durValue)}" />
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="kpi"><small>${s.macro}</small><strong id="macro-value">${macro}</strong></div>
+        <div class="kpi"><small>${s.micro}</small><strong id="micro-value">${micro}</strong></div>
+      </div>
+      <div class="surv-actions">
+        <span class="surv-status-note" id="mlh-value">${s.ml_per_hour}: ${mlPerHour}</span>
+        <button type="button" id="send-dur-timer-btn" class="surv-btn">${s.send_dur_timer}</button>
+      </div>
+    </section>
+
+    <section class="card" id="zone-calc-dose">
+      <h2>${s.dose_title}</h2>
+      <div class="surv-grid-2">
+        <div class="surv-field"><label for="dose-weight">${s.weight_kg}</label><input id="dose-weight" type="number" step="any" min="0" value="${escapeAttr(doseWeightVal)}" /></div>
+        <div class="surv-field"><label for="dose-mgkg">${s.dose_mgkg}</label><input id="dose-mgkg" type="number" step="any" min="0" value="${escapeAttr(doseMgKgVal)}" /></div>
+      </div>
+      <div class="surv-grid-2">
+        <div class="surv-field"><label for="dose-conc">${s.conc_mgml}</label><input id="dose-conc" type="number" step="any" min="0" value="${escapeAttr(doseConcVal)}" /></div>
+        <div class="surv-field"><label for="dose-direct">${s.dose_direct}</label><input id="dose-direct" type="number" step="any" min="0" value="${escapeAttr(doseDirectVal)}" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="kpi"><small>mg</small><strong id="dose-total-val">${totalMg > 0 ? totalMg.toFixed(2) : "--"}</strong></div>
+        <div class="kpi"><small>${s.vol_to_draw}</small><strong id="dose-vol-val">${volMl > 0 ? volMl.toFixed(2) : "--"}</strong></div>
+      </div>
+      <div class="surv-actions">
+        <button type="button" id="send-vol-debit-btn" class="surv-btn">${s.send_vol_debit}</button>
+      </div>
+    </section>
+
+    <section class="card" id="zone-calc-timer">
+      <h2>${s.timer_title}</h2>
+      <div class="surv-grid-2">
+        <div class="surv-field"><label for="timer-min-input">${s.duration}</label><input id="timer-min-input" type="number" min="1" value="${escapeAttr(durValue)}" /></div>
+        <div class="surv-field"><label for="timer-warn-input">${s.timer_warn}</label><input id="timer-warn-input" type="number" min="0" value="${escapeAttr(timerWarnMinVal)}" /></div>
+      </div>
+      <div class="kpi" style="text-align:center;margin-bottom:10px;">
+        <small id="timer-status-label">${statusText}</small>
+        <strong id="timer-clock" style="font-size:1.8rem;font-variant-numeric:tabular-nums;">${formatDurationHMS(timerRemainingSec)}</strong>
+      </div>
+      <div class="surv-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="timer-toggle-btn" class="surv-btn surv-btn-primary">${toggleLabel}</button>
+          <button type="button" id="timer-reset-btn" class="surv-btn">${s.reset}</button>
+        </div>
+      </div>
+    </section>
+  `;
+}
+function renderProtocolsListHtml() {
   const s = UI[currentLang] || UI.fr;
   const q = normalizeSearch(searchQuery);
-  const base = itemsForTab(tab);
+  const baseItems = itemsForTab(currentTab);
   const filtered = q
-    ? base.filter((item) => {
-        const title = normalizeSearch(pickText(item.title));
-        const summary = normalizeSearch(pickText(item.summary));
-        const steps = normalizeSearch(pickSteps(item.steps).join(" "));
-        return title.includes(q) || summary.includes(q) || steps.includes(q);
+    ? baseItems.filter((item) => {
+        const hay = [
+          pickText(item.title),
+          pickText(item.summary),
+          ...pickSteps(item.steps)
+        ].join(" ");
+        return normalizeSearch(hay).includes(q);
       })
-    : base;
+    : baseItems;
 
-  if (!filtered.length) return `<div class="protocol-item"><span>${s.no_results}</span></div>`;
+  if (!filtered.length) {
+    return `<div class="protocol-item"><span>${s.no_results}</span></div>`;
+  }
 
   return filtered
     .map((item) => {
-      const title = pickText(item.title, item.id);
-      const summary = pickText(item.summary, "");
-      const steps = pickSteps(item.steps);
+      const sevClass =
+        item.severity === "critical"
+          ? "alert-rcp"
+          : item.severity === "urgent"
+          ? "alert-hypo"
+          : "protocol-item";
       const isOpen = openItemId === item.id;
-      const badge = item.severity === "critical" ? " [CRITICAL]" : item.severity === "urgent" ? " [URGENT]" : "";
+      const steps = pickSteps(item.steps);
+
       return `
-        <div class="protocol-box" style="margin-bottom:10px;border:1px solid rgba(128,128,128,0.3);border-radius:10px;overflow:hidden;">
-          <button type="button" class="protocol-item" data-toggle-id="${escapeAttr(item.id)}" aria-expanded="${isOpen ? "true" : "false"}" style="width:100%;text-align:start;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;border-radius:0;">
-            <span><strong>${title}</strong><small>${badge}</small><div style="font-size:0.9em;opacity:0.85;">${summary}</div></span>
-            <span>${isOpen ? "−" : "›"}</span>
+        <div class="${sevClass} protocol-box">
+          <button type="button" data-open-item="${escapeAttr(item.id)}" style="width:100%;border:0;background:transparent;padding:0;text-align:start;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <strong>${pickText(item.title)}</strong>
+              <div style="font-size:0.84rem;opacity:0.88;margin-top:2px;">${pickText(item.summary)}</div>
+            </div>
+            <span style="font-size:1.1rem;font-weight:900;">${isOpen ? "−" : "+"}</span>
           </button>
-          ${isOpen ? `<div style="padding:10px 14px;border-top:1px solid rgba(128,128,128,0.25);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>${s.steps_label}</strong><button type="button" data-close-inline="1">${s.close}</button></div><ol style="padding-inline-start:20px;margin:0;">${steps.map((/** @type {string} */ step) => `<li style="margin-bottom:6px;">${step}</li>`).join("")}</ol></div>` : ""}
+          ${
+            isOpen
+              ? `
+                <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(128,128,128,0.25);">
+                  <div style="font-size:0.82rem;font-weight:800;margin-bottom:6px;">${s.steps_label}</div>
+                  <ol style="margin:0;padding-inline-start:18px;font-size:0.88rem;line-height:1.5;">
+                    ${steps.map((st) => `<li style="margin-bottom:4px;">${st}</li>`).join("")}
+                  </ol>
+                </div>
+              `
+              : ""
+          }
         </div>
       `;
     })
     .join("");
 }
 
-function bindListEvents() {
-  document.querySelectorAll("[data-toggle-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const htmlBtn = /** @type {HTMLElement} */ (btn);
-      const id = htmlBtn.dataset.toggleId || null;
-      openItemId = openItemId === id ? null : id;
-      updateListOnly();
-    });
-  });
-  document.querySelectorAll("[data-close-inline]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openItemId = null;
-      updateListOnly();
-    });
-  });
+function renderSearchCardHtml() {
+  const s = UI[currentLang] || UI.fr;
+  return `
+    <section class="card" id="zone-search">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          value="${escapeAttr(searchQuery)}"
+          placeholder="${escapeAttr(s.search)}"
+        />
+        <button
+          type="button"
+          id="search-clear-btn"
+          class="search-clear-btn"
+          ${searchQuery ? "" : "hidden"}
+        >×</button>
+      </div>
+    </section>
+  `;
 }
 
-function updateListOnly() {
-  const listBody = document.getElementById("zone-list-body");
-  if (!listBody) {
-    renderApp();
+function updateDebitReadouts() {
+  const s = UI[currentLang] || UI.fr;
+  const { macro, micro, mlPerHour } = computeDebits(volValue, durValue);
+  const macroEl = document.getElementById("macro-value");
+  const microEl = document.getElementById("micro-value");
+  const mlhEl = document.getElementById("mlh-value");
+  if (macroEl) macroEl.textContent = String(macro);
+  if (microEl) microEl.textContent = String(micro);
+  if (mlhEl) mlhEl.textContent = `${s.ml_per_hour}: ${mlPerHour}`;
+}
+
+function updateDoseReadouts() {
+  const { totalMg, volMl } = computeDoseResult();
+  const totalEl = document.getElementById("dose-total-val");
+  const volEl = document.getElementById("dose-vol-val");
+  if (totalEl) totalEl.textContent = totalMg > 0 ? totalMg.toFixed(2) : "--";
+  if (volEl) volEl.textContent = volMl > 0 ? volMl.toFixed(2) : "--";
+}
+
+function updateTimerUi() {
+  const s = UI[currentLang] || UI.fr;
+  const clockEl = document.getElementById("timer-clock");
+  const statusEl = document.getElementById("timer-status-label");
+  const toggleBtn = document.getElementById("timer-toggle-btn");
+  if (clockEl) clockEl.textContent = formatDurationHMS(timerRemainingSec);
+  if (statusEl) {
+    statusEl.textContent = /** @type {string} */ (s[/** @type {keyof UiStrings} */ (timerStatusKey)] || s.timer_ready);
+  }
+  if (toggleBtn) {
+    toggleBtn.textContent = timerIntervalId ? s.pause : (timerRemainingSec > 0 ? s.resume : s.start);
+  }
+}
+
+function stopTimerInterval() {
+  if (timerIntervalId !== null) {
+    clearInterval(timerIntervalId);
+    timerIntervalId = null;
+  }
+}
+
+function startTimerTicking() {
+  stopTimerInterval();
+  timerIntervalId = window.setInterval(() => {
+    const s = UI[currentLang] || UI.fr;
+    if (timerEndAt) {
+      timerRemainingSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+    }
+
+    const warnSec = Math.max(0, Number(timerWarnMinVal) || 0) * 60;
+    if (!timerWarned && warnSec > 0 && timerRemainingSec > 0 && timerRemainingSec <= warnSec) {
+      timerWarned = true;
+      timerStatusKey = "timer_warned";
+      persistTimerState();
+      triggerTimerAlert(s.timer_title, s.timer_warn_body, "infusion-timer-warn");
+    }
+
+    if (timerRemainingSec <= 0) {
+      timerRemainingSec = 0;
+      timerEndAt = null;
+      stopTimerInterval();
+      timerStatusKey = "timer_done";
+      persistTimerState();
+      updateTimerUi();
+      if (!timerDoneAlerted) {
+        timerDoneAlerted = true;
+        persistTimerState();
+        triggerTimerAlert(s.timer_title, s.timer_done_body, "infusion-timer-done");
+      }
+      return;
+    }
+
+    persistTimerState();
+    updateTimerUi();
+  }, 1000);
+}
+
+function renderApp() {
+  if (!view) return;
+  const s = UI[currentLang] || UI.fr;
+
+  document.querySelectorAll(".bottom-nav button[data-tab]").forEach((btn) => {
+    const htmlBtn = /** @type {HTMLElement} */ (btn);
+    htmlBtn.classList.toggle("active", htmlBtn.dataset.tab === currentTab);
+  });
+
+  if (currentTab === "garde") {
+    view.innerHTML = renderSurveillanceSection();
+    bindSurveillanceEvents();
     return;
   }
-  listBody.innerHTML = buildItemsHtml(currentTab);
-  bindListEvents();
+
+  if (currentTab === "calc") {
+    view.innerHTML = renderCalcTabSection();
+    bindCalcEvents();
+    return;
+  }
+
+  const sectionTitle = currentTab === "homecare" ? s.section_homecare : s.section_protocols;
+  view.innerHTML = `
+    ${renderSearchCardHtml()}
+    <section class="card" id="zone-protocols">
+      <h2>${sectionTitle}</h2>
+      <div id="protocols-list">${renderProtocolsListHtml()}</div>
+    </section>
+  `;
+  bindProtocolEvents();
 }
 
-function syncSearchClearButton() {
+function bindProtocolEvents() {
+  const searchInput = /** @type {HTMLInputElement | null} */ (document.getElementById("search-input"));
   const clearBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById("search-clear-btn"));
-  if (clearBtn) clearBtn.hidden = searchQuery.trim().length === 0;
-}
+  const listEl = document.getElementById("protocols-list");
 
-/** @param {TabKey} tab @param {string} zoneId @param {string} heading */
-function renderSectionZone(tab, zoneId, heading) {
-  return `<section class="card" id="${zoneId}"><h2>${heading}</h2><div id="zone-list-body">${buildItemsHtml(tab)}</div></section>`;
+  searchInput?.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    if (clearBtn) clearBtn.hidden = !searchQuery;
+    if (listEl) listEl.innerHTML = renderProtocolsListHtml();
+  });
+
+  clearBtn?.addEventListener("click", () => {
+    searchQuery = "";
+    if (searchInput) searchInput.value = "";
+    clearBtn.hidden = true;
+    if (listEl) listEl.innerHTML = renderProtocolsListHtml();
+  });
+
+  view?.querySelectorAll("[data-open-item]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = /** @type {HTMLElement} */ (btn).dataset.openItem || null;
+      openItemId = openItemId === id ? null : id;
+      renderApp();
+    });
+  });
 }
 
 function bindSurveillanceEvents() {
-  const s = UI[currentLang] || UI.fr;
-  document.querySelectorAll("[data-surv]").forEach((field) => {
-    field.addEventListener("input", (e) => {
-      const target = /** @type {HTMLInputElement | HTMLTextAreaElement} */ (e.target);
-      const key = /** @type {keyof PatientRecord | undefined} */ (target.dataset.surv);
-      if (!key || key === "id" || key === "updatedAt") return;
-      draftPatient[key] = target.value;
+  view?.querySelectorAll("[data-surv]").forEach((inputEl) => {
+    inputEl.addEventListener("input", () => {
+      const el = /** @type {HTMLInputElement | HTMLTextAreaElement} */ (inputEl);
+      const key = /** @type {keyof PatientRecord} */ (el.dataset.surv);
+      if (key) {
+        draftPatient = { ...draftPatient, [key]: el.value };
+      }
     });
   });
+
   document.getElementById("surv-new-btn")?.addEventListener("click", () => {
     draftPatient = createEmptyPatient();
     survFeedback = "";
     renderApp();
   });
+
   document.getElementById("surv-save-btn")?.addEventListener("click", () => {
+    const s = UI[currentLang] || UI.fr;
     draftPatient.updatedAt = new Date().toISOString();
     const idx = patients.findIndex((p) => p.id === draftPatient.id);
-    if (idx >= 0) patients[idx] = { ...draftPatient };
-    else patients.unshift({ ...draftPatient });
+    if (idx >= 0) {
+      patients[idx] = { ...draftPatient };
+    } else {
+      patients.unshift({ ...draftPatient });
+    }
     savePatients(patients);
     survFeedback = s.surv_saved_msg;
     renderApp();
   });
-  document.querySelectorAll("[data-select-patient]").forEach((btn) => {
+
+  document.getElementById("surv-copy-btn")?.addEventListener("click", async () => {
+    const s = UI[currentLang] || UI.fr;
+    const text = buildSurveillanceSummaryText(draftPatient);
+    let copied = false;
+
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (_) {}
+
+    if (!copied) {
+      try {
+        const execCmd = /** @type {(cmd: string) => boolean} */ (
+          Reflect.get(document, "execCommand")
+        );
+        if (typeof execCmd === "function") {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          copied = Boolean(execCmd.call(document, "copy"));
+          ta.remove();
+        }
+      } catch (_) {}
+    }
+
+    survFeedback = copied ? s.surv_copied : text;
+    const noteEl = document.getElementById("surv-status-note");
+    if (noteEl) noteEl.textContent = survFeedback;
+  });
+
+  view?.querySelectorAll("[data-select-patient]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = /** @type {HTMLElement} */ (btn).dataset.selectPatient;
       const found = patients.find((p) => p.id === id);
@@ -837,7 +1286,8 @@ function bindSurveillanceEvents() {
       }
     });
   });
-  document.querySelectorAll("[data-delete-patient]").forEach((btn) => {
+
+  view?.querySelectorAll("[data-delete-patient]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = /** @type {HTMLElement} */ (btn).dataset.deletePatient;
       patients = patients.filter((p) => p.id !== id);
@@ -849,122 +1299,183 @@ function bindSurveillanceEvents() {
       renderApp();
     });
   });
-  document.getElementById("surv-copy-btn")?.addEventListener("click", async () => {
-    const btn = document.getElementById("surv-copy-btn");
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(buildSurveillanceSummaryText(draftPatient));
+}
+
+function bindCalcEvents() {
+  const volInput = /** @type {HTMLInputElement | null} */ (document.getElementById("vol-input"));
+  const durInput = /** @type {HTMLInputElement | null} */ (document.getElementById("dur-input"));
+  const timerMinInput = /** @type {HTMLInputElement | null} */ (document.getElementById("timer-min-input"));
+  const timerWarnInput = /** @type {HTMLInputElement | null} */ (document.getElementById("timer-warn-input"));
+
+  volInput?.addEventListener("input", () => {
+    volValue = volInput.value;
+    updateDebitReadouts();
+  });
+
+  durInput?.addEventListener("input", () => {
+    durValue = durInput.value;
+    if (timerMinInput) timerMinInput.value = durValue;
+    updateDebitReadouts();
+    persistTimerState();
+  });
+
+  document.getElementById("send-dur-timer-btn")?.addEventListener("click", () => {
+    const mins = Math.max(1, Number(durValue) || 1);
+    stopTimerInterval();
+    timerEndAt = null;
+    timerRemainingSec = mins * 60;
+    timerWarned = false;
+    timerDoneAlerted = false;
+    timerStatusKey = "timer_ready";
+    persistTimerState();
+    if (timerMinInput) timerMinInput.value = String(mins);
+    updateTimerUi();
+  });
+
+  ["dose-weight", "dose-mgkg", "dose-conc", "dose-direct"].forEach((id) => {
+    const el = /** @type {HTMLInputElement | null} */ (document.getElementById(id));
+    el?.addEventListener("input", () => {
+      doseWeightVal = (/** @type {HTMLInputElement | null} */ (document.getElementById("dose-weight")))?.value || "";
+      doseMgKgVal = (/** @type {HTMLInputElement | null} */ (document.getElementById("dose-mgkg")))?.value || "";
+      doseConcVal = (/** @type {HTMLInputElement | null} */ (document.getElementById("dose-conc")))?.value || "";
+      doseDirectVal = (/** @type {HTMLInputElement | null} */ (document.getElementById("dose-direct")))?.value || "";
+      updateDoseReadouts();
+    });
+  });
+
+  document.getElementById("send-vol-debit-btn")?.addEventListener("click", () => {
+    const { volMl } = computeDoseResult();
+    if (volMl > 0) {
+      volValue = String(Number(volMl.toFixed(2)));
+      currentTab = "calc";
+      renderApp();
+    }
+  });
+
+  timerMinInput?.addEventListener("input", () => {
+    durValue = timerMinInput.value;
+    if (durInput) durInput.value = durValue;
+    updateDebitReadouts();
+    persistTimerState();
+  });
+
+  timerWarnInput?.addEventListener("input", () => {
+    timerWarnMinVal = timerWarnInput.value;
+    persistTimerState();
+  });
+
+  document.getElementById("timer-toggle-btn")?.addEventListener("click", async () => {
+    await requestNotificationPermissionIfNeeded();
+
+    if (timerIntervalId !== null) {
+      if (timerEndAt) {
+        timerRemainingSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
       }
-      if (btn) {
-        btn.textContent = s.surv_copied;
-        setTimeout(() => { btn.textContent = s.surv_copy; }, 1500);
-      }
-    } catch (_) {}
+      timerEndAt = null;
+      stopTimerInterval();
+      timerStatusKey = "timer_paused";
+      persistTimerState();
+      updateTimerUi();
+      return;
+    }
+
+    const mins = Math.max(1, Number(timerMinInput?.value || durValue) || 1);
+    const secToRun = timerRemainingSec > 0 && timerStatusKey === "timer_paused" ? timerRemainingSec : mins * 60;
+    timerRemainingSec = secToRun;
+    timerEndAt = Date.now() + secToRun * 1000;
+    timerWarned = false;
+    timerDoneAlerted = false;
+    timerStatusKey = "timer_running";
+    persistTimerState();
+    startTimerTicking();
+    updateTimerUi();
+  });
+
+  document.getElementById("timer-reset-btn")?.addEventListener("click", () => {
+    stopTimerInterval();
+    timerEndAt = null;
+    timerRemainingSec = 0;
+    timerWarned = false;
+    timerDoneAlerted = false;
+    timerStatusKey = "timer_ready";
+    persistTimerState();
+    updateTimerUi();
   });
 }
 
-/** @param {string} [message] */
-function renderRecoveryCard(message = "") {
-  if (!view) return;
-  const s = UI[currentLang] || UI.fr;
-  view.innerHTML = `<section class="card"><h2>${s.err_title}</h2><p style="opacity:0.85;margin:0 0 12px;">${message || "—"}</p><button type="button" id="ait-recover-btn" class="surv-btn surv-btn-primary">${s.err_reload}</button></section>`;
-  document.getElementById("ait-recover-btn")?.addEventListener("click", () => renderApp());
-}
+function bindGlobalEvents() {
+  themeBtn?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+  });
 
-function renderApp() {
-  if (!view) return;
-  try {
-    const s = UI[currentLang] || UI.fr;
-    if (currentTab === "garde") {
-      view.innerHTML = renderSurveillanceSection();
-      bindSurveillanceEvents();
-    } else {
-      const zoneHtml = currentTab === "homecare"
-        ? renderSectionZone("homecare", "zone-homecare", s.section_homecare)
-        : renderSectionZone("protocols", "zone-protocols", s.section_protocols);
-      view.innerHTML = `${currentTab === "protocols" ? renderCalculatorSection() : ""}<div class="card"><div class="search-wrap"><span class="search-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span><input id="protocol-search" class="search-input" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${escapeAttr(searchQuery)}" placeholder="${escapeAttr(s.search)}" /><button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear" ${searchQuery.trim().length ? "" : "hidden"}>×</button></div></div>${zoneHtml}`;
-      const searchEl = /** @type {HTMLInputElement | null} */ (document.getElementById("protocol-search"));
-      const clearBtn = document.getElementById("search-clear-btn");
-      const volEl = /** @type {HTMLInputElement | null} */ (document.getElementById("vol-input"));
-      const durEl = /** @type {HTMLInputElement | null} */ (document.getElementById("dur-input"));
-      searchEl?.addEventListener("input", (e) => {
-        searchQuery = /** @type {HTMLInputElement} */ (e.target).value;
-        syncSearchClearButton();
-        updateListOnly();
-      });
-      clearBtn?.addEventListener("click", () => {
-        searchQuery = "";
-        if (searchEl) {
-          searchEl.value = "";
-          searchEl.focus();
-        }
-        syncSearchClearButton();
-        updateListOnly();
-      });
-      const updateCalc = () => {
-        volValue = volEl ? volEl.value : "500";
-        durValue = durEl ? durEl.value : "240";
-        const res = computeDebits(volValue, durValue);
-        const m = document.getElementById("macro-value");
-        const h = document.getElementById("micro-value");
-        if (m) m.textContent = String(res.macro);
-        if (h) h.textContent = String(res.micro);
-      };
-      volEl?.addEventListener("input", updateCalc);
-      durEl?.addEventListener("input", updateCalc);
-      bindListEvents();
-    }
-    document.querySelectorAll("[data-tab]").forEach((btn) => {
-      const htmlBtn = /** @type {HTMLElement} */ (btn);
-      htmlBtn.classList.toggle("active", htmlBtn.dataset.tab === currentTab);
-    });
-  } catch (err) {
-    const error = /** @type {Error | undefined} */ (err);
-    renderRecoveryCard(error?.message || "");
-  }
-}
-
-function bindEvents() {
   document.querySelectorAll("[data-lang]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const htmlBtn = /** @type {HTMLElement} */ (btn);
-      applyLang(htmlBtn.dataset.lang || "fr");
+      const lang = /** @type {HTMLElement} */ (btn).dataset.lang || "fr";
+      applyLang(lang);
       renderApp();
     });
   });
-  themeBtn?.addEventListener("click", () => {
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-  });
-  document.querySelectorAll("[data-tab]").forEach((btn) => {
+
+  document.querySelectorAll(".bottom-nav button[data-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const htmlBtn = /** @type {HTMLElement} */ (btn);
-      const t = htmlBtn.dataset.tab;
-      currentTab = t === "garde" || t === "homecare" ? t : "protocols";
+      const tab = /** @type {TabKey} */ (/** @type {HTMLElement} */ (btn).dataset.tab || "protocols");
+      currentTab = tab;
       openItemId = null;
       renderApp();
     });
   });
+
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && view && !view.innerHTML.trim()) {
-      renderApp();
+    if (document.visibilityState === "visible" && timerEndAt && timerStatusKey === "timer_running") {
+      timerRemainingSec = Math.max(0, Math.round((timerEndAt - Date.now()) / 1000));
+      updateTimerUi();
     }
-  });
-  window.addEventListener("error", (e) => {
-    if (view && !view.innerHTML.trim()) renderRecoveryCard(e?.message || "");
-  });
-  window.addEventListener("unhandledrejection", (e) => {
-    if (view && !view.innerHTML.trim()) renderRecoveryCard(String(e?.reason || ""));
   });
 }
 
 async function init() {
-  applyTheme(localStorage.getItem(THEME_KEY) || "light");
+  const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+  applyTheme(savedTheme);
   applyLang(currentLang);
-  bindEvents();
   bindInstallPrompt();
-  syncInstallButton();
+  bindGlobalEvents();
+  loadTimerState();
+
+  if (window.AIT_I18N && typeof window.AIT_I18N.loadDictionary === "function") {
+    try {
+      const dict = await window.AIT_I18N.loadDictionary();
+      if (dict && typeof dict === "object") {
+        Object.assign(UI, dict);
+        applyLang(currentLang);
+      }
+    } catch (_) {}
+  }
+
   await loadData();
   renderApp();
+
+  if (timerEndAt && timerStatusKey === "timer_running") {
+    startTimerTicking();
+  }
+
+  if ("serviceWorker" in navigator) {
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+    } catch (_) {}
+  }
 }
+
+window.addEventListener("error", (event) => {
+  if (!view) return;
+  const s = UI[currentLang] || UI.fr;
+  view.innerHTML = `
+    <section class="card alert-rcp">
+      <h2>${s.err_title}</h2>
+      <p style="margin:0 0 10px;">${event.message || "Error"}</p>
+      <button type="button" class="surv-btn surv-btn-primary" onclick="location.reload()">${s.err_reload}</button>
+    </section>
+  `;
+});
 
 init();
