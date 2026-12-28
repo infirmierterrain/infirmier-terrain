@@ -172,7 +172,7 @@ const UI = (window.AIT_I18N && window.AIT_I18N.FALLBACK_DICT) || {
     err_title: "Interruption d'affichage",
     err_reload: "Recharger l'application",
     install_btn: "Installer",
-    install_ios_hint: "Sur iPhone/Safari : appuyez sur Partager puis « Sur l'écran d'accueil »."
+    install_ios_hint: "Installez l'application pour accéder au contenu clinique."
   },
   ar: {
     app_name: "مساعد الممرض الميداني",
@@ -241,7 +241,7 @@ const UI = (window.AIT_I18N && window.AIT_I18N.FALLBACK_DICT) || {
     err_title: "توقف مؤقت في العرض",
     err_reload: "إعادة تحميل التطبيق",
     install_btn: "تثبيت",
-    install_ios_hint: "في iPhone/Safari: اضغط على مشاركة ثم «إضافة إلى الشاشة الرئيسية»."
+    install_ios_hint: "ثبّت التطبيق أولاً للوصول إلى المحتوى والخدمات."
   },
   en: {
     app_name: "Field Nurse Assistant",
@@ -310,7 +310,7 @@ const UI = (window.AIT_I18N && window.AIT_I18N.FALLBACK_DICT) || {
     err_title: "Display interrupted",
     err_reload: "Reload app",
     install_btn: "Install",
-    install_ios_hint: "On iPhone/Safari: tap Share then 'Add to Home Screen'."
+    install_ios_hint: "Install the app to access the clinical workspace."
   }
 };
 
@@ -587,11 +587,6 @@ function isStandaloneMode() {
   );
 }
 
-function isIosSafari() {
-  const ua = navigator.userAgent || "";
-  return /iPad|iPhone|iPod/.test(ua) && !isStandaloneMode();
-}
-
 function syncInstallButton() {
   if (!installBtn) return;
   const s = UI[currentLang] || UI.fr;
@@ -600,7 +595,7 @@ function syncInstallButton() {
     installBtn.hidden = true;
     return;
   }
-  installBtn.hidden = !(deferredInstallPrompt || isIosSafari());
+  installBtn.hidden = false;
 }
 
 function bindInstallPrompt() {
@@ -613,6 +608,7 @@ function bindInstallPrompt() {
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
     syncInstallButton();
+    renderApp();
   });
 
   installBtn?.addEventListener("click", async () => {
@@ -626,9 +622,7 @@ function bindInstallPrompt() {
       syncInstallButton();
       return;
     }
-    if (isIosSafari()) {
-      alert(s.install_ios_hint);
-    }
+    alert(s.install_ios_hint);
   });
 }
 
@@ -1153,6 +1147,25 @@ function renderApp() {
   if (!view) return;
   const s = UI[currentLang] || UI.fr;
 
+  const navEl = /** @type {HTMLElement | null} */ (document.querySelector(".bottom-nav"));
+  const standalone = isStandaloneMode();
+  if (navEl) navEl.hidden = !standalone;
+  syncInstallButton();
+
+  if (!standalone) {
+    view.innerHTML = `
+      <section class="card" style="text-align:center;padding:24px 16px;">
+        <h2>${s.app_name}</h2>
+        <p style="margin:0 0 14px;opacity:0.85;">${s.install_ios_hint}</p>
+        <button type="button" id="gate-install-btn" class="surv-btn surv-btn-primary">${s.install_btn}</button>
+      </section>
+    `;
+    document.getElementById("gate-install-btn")?.addEventListener("click", () => {
+      installBtn?.click();
+    });
+    return;
+  }
+
   document.querySelectorAll(".bottom-nav button[data-tab]").forEach((btn) => {
     const htmlBtn = /** @type {HTMLElement} */ (btn);
     htmlBtn.classList.toggle("active", htmlBtn.dataset.tab === currentTab);
@@ -1452,10 +1465,13 @@ async function init() {
     } catch (_) {}
   }
 
-  await loadData();
+  const standalone = isStandaloneMode();
+  if (standalone) {
+    await loadData();
+  }
   renderApp();
 
-  if (timerEndAt && timerStatusKey === "timer_running") {
+  if (standalone && timerEndAt && timerStatusKey === "timer_running") {
     startTimerTicking();
   }
 
