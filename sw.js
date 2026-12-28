@@ -1,8 +1,8 @@
-const CACHE_NAME = "terrain-pwa-v102";
+const CACHE_NAME = "terrain-pwa-v103";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
+  "./manifest.json",
   "./i18n.json",
   "./i18n.js",
   "./css/app.css",
